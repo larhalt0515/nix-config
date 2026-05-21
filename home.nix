@@ -36,6 +36,9 @@
     # Nix関連
     nil        # Nix言語LSP（nvim連携用）
     nixfmt     # Nixコードフォーマッタ
+
+    # dotfiles 管理
+    stow       # GNU Stow - symlink farm manager
   ];
 
   # git の設定（最新形式：programs.git.settings 経由）
