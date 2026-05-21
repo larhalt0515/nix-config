@@ -6,6 +6,12 @@
 
   nixpkgs.hostPlatform = "aarch64-darwin";
 
+  # システムユーザー定義（home-manager が name / home を参照する）
+  users.users.hiroeharuto = {
+    name = "hiroeharuto";
+    home = "/Users/hiroeharuto";
+  };
+
   # 最低限のシステムパッケージ（個別パッケージは home-manager 側で）
   environment.systemPackages = with pkgs; [
     vim
@@ -14,7 +20,7 @@
   # home-manager がユーザー設定を扱うので primaryUser 必須
   system.primaryUser = "hiroeharuto";
 
-  # nix-darwin の state version（初回設定後は変更しない）
+  # nix-darwin の state version
   system.stateVersion = 6;
 
   # Touch ID で sudo 認証を有効化
