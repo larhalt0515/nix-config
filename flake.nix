@@ -43,6 +43,7 @@
       devShells.${system} = {
 
         # C 言語学習用（演習・課題向け）
+        # valgrind は macOS arm64 で broken/未対応のため除外（Linux なら追加可）
         c = pkgs.mkShell {
           name = "c-dev";
           packages = with pkgs; [
@@ -50,12 +51,11 @@
             gnumake
             cmake
             gdb
-            valgrind
             clang-tools  # clangd LSP, clang-format
             bear         # compile_commands.json 生成
           ];
           shellHook = ''
-            echo "🔧 C dev shell ready — gcc/gdb/valgrind/clangd 揃ってるよ！"
+            echo "🔧 C dev shell ready — gcc/gdb/clangd 揃ってるよ！"
             gcc --version | head -1
           '';
         };
