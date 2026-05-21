@@ -1,0 +1,25 @@
+{ pkgs, ... }:
+
+{
+  # Determinate Nix を使っているので nix-darwin による Nix 管理は無効化
+  nix.enable = false;
+
+  nixpkgs.hostPlatform = "aarch64-darwin";
+
+  # 最低限のシステムパッケージ（個別パッケージは home-manager 側で）
+  environment.systemPackages = with pkgs; [
+    vim
+  ];
+
+  # home-manager がユーザー設定を扱うので primaryUser 必須
+  system.primaryUser = "hiroeharuto";
+
+  # nix-darwin の state version（初回設定後は変更しない）
+  system.stateVersion = 6;
+
+  # Touch ID で sudo 認証を有効化
+  security.pam.services.sudo_local.touchIdAuth = true;
+
+  # zsh をシステムシェルとして認識
+  programs.zsh.enable = true;
+}
