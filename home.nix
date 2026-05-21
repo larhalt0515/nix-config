@@ -50,6 +50,13 @@
     };
   };
 
+  # direnv: cd した瞬間に flake devshell に自動で入る
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+    enableZshIntegration = true;
+  };
+
   # 必須
   programs.home-manager.enable = true;
 }
