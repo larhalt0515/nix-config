@@ -22,6 +22,7 @@
     jq         # JSON操作
     yq-go      # YAML操作
     delta      # git diff の見た目改善
+    awscli2    # AWS CLI v2
 
     # シェル便利系（init は ~/.zshrc に自分で書く）
     zoxide     # smart cd (z)
