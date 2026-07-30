@@ -38,6 +38,27 @@
     nil        # Nix言語LSP（nvim連携用）
     nixfmt     # Nixコードフォーマッタ
 
+    # フォーマッタ（nvim の conform.nvim が保存時に呼ぶ本体）
+    # clang-tools は clangd も同梱していて Xcode の /usr/bin/clangd を
+    # PATH で上書きしてしまうため、C/C++ は conform 対象外にしてある
+    stylua     # Lua
+    prettierd  # JS/TS/HTML/CSS/JSON/YAML
+    ruff       # Python linter + formatter
+    shfmt      # Shell
+
+    # 言語サーバ（nvim の ~/.config/nvim/lsp/* と omp の lsp ツールが共用）
+    # clangd は Xcode の /usr/bin/clangd を使うのでここには入れない
+    pyright                       # Python
+    typescript-language-server    # TypeScript / JavaScript
+    vscode-langservers-extracted  # HTML / CSS / JSON / ESLint
+    tailwindcss-language-server   # Tailwind CSS
+    lua-language-server           # Lua（nvim 設定）
+    nixd                          # Nix（nvim の lsp/nixd.lua が要求）
+    bash-language-server          # Bash / Zsh
+    yaml-language-server          # YAML
+    marksman                      # Markdown
+    texlab                        # LaTeX
+
     # dotfiles 管理
     stow       # GNU Stow - symlink farm manager
   ];
