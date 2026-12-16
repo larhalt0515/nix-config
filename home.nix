@@ -29,6 +29,12 @@
     fzf        # fuzzy finder
     starship   # cross-shell prompt（任意で有効化）
 
+    # Android 実機ミラーリング
+    # nixpkgs 版は自前の adb (android-tools 35.0.2) を PATH 先頭に差し込むため、
+    # Homebrew の adb (37.0.1) と共存させるとサーバー版が揺れる。
+    # 統一したい場合は ~/.zshrc に export ADB=/opt/homebrew/bin/adb (scrcpy が尊重する)
+    scrcpy     # Android 画面転送・操作
+
     # システム監視
     btop       # top代替（リッチUI）
     dust       # du代替

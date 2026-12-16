@@ -102,6 +102,33 @@
             echo "📡 IoT dev shell ready — Python + arduino-cli 揃ってるよ！"
           '';
         };
+
+        # Java 用（オブジェクト指向プログラミング演習Ⅱ など、Eclipse プロジェクト向け）
+        java = pkgs.mkShell {
+          name = "java-dev";
+          packages = with pkgs; [
+            temurin-bin-21  # Eclipse標準と同じTemurin系、compliance 21に合わせる
+          ];
+          shellHook = ''
+            echo "☕ Java dev shell ready — javac/java (Temurin 21) 揃ってるよ！"
+            java -version
+          '';
+        };
+
+        # Web 用（HTML/CSS/JavaScript の演習向け）
+        web = pkgs.mkShell {
+          name = "web-dev";
+          packages = with pkgs; [
+            nodejs_22  # Node.js + npm
+            prettier   # HTML/CSS/JavaScript formatter
+            live-server # ローカル開発サーバー
+            htmlhint   # HTML lint
+          ];
+          shellHook = ''
+            echo "🌐 Web dev shell ready — node/npm/prettier/live-server 揃ってるよ！"
+            node --version
+          '';
+        };
       };
 
       ##########################

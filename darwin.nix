@@ -5,6 +5,20 @@
   nix.enable = false;
 
   nixpkgs.hostPlatform = "aarch64-darwin";
+  # GUI アプリは Homebrew Cask で宣言的に管理
+  homebrew = {
+    enable = true;
+    taps = [
+      "kackerx/tap"
+    ];
+    brews = [
+      "sqlmux"
+    ];
+    casks = [
+      "azookey"
+      "raycast"
+    ];
+  };
 
   # システムユーザー定義（home-manager が name / home を参照する）
   users.users.hiroeharuto = {
