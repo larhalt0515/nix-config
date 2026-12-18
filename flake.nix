@@ -13,14 +13,47 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Ubuntu (non-NixOS) 用 home-manager 出力。既存の macOS 側 nixpkgs ピンは変えず、
+    # Linux 側だけ最新 nixpkgs を参照する。
+    nixpkgs-linux.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
+    zen-browser = {
+      url = "github:youwen5/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs-linux";
+    };
+
+    yt-x = {
+      url = "github:Benexl/yt-x";
+      inputs.nixpkgs.follows = "nixpkgs-linux";
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, nix-darwin, home-manager }:
+  outputs = inputs@{ self, nixpkgs, nix-darwin, home-manager, nixpkgs-linux, zen-browser, yt-x }:
     let
       system = "aarch64-darwin";
       pkgs = nixpkgs.legacyPackages.${system};
+      linuxSystem = "x86_64-linux";
+      linuxPkgs = import nixpkgs-linux {
+        system = linuxSystem;
+        config.allowUnfreePredicate = pkg:
+          builtins.elem (nixpkgs-linux.lib.getName pkg) [ "claude-code" "zsh-abbr" ];
+      };
     in
     {
+      ##########################
+      # Ubuntu 用 home-manager (standalone)
+      # 適用例: nix run github:nix-community/home-manager -- -b backup switch --flake ~/nix-config#haru@x86_64-linux
+      ##########################
+      homeConfigurations."haru@${linuxSystem}" = home-manager.lib.homeManagerConfiguration {
+        pkgs = linuxPkgs;
+        extraSpecialArgs = {
+          zenBrowser = zen-browser.packages.${linuxSystem}.zen-browser;
+          yt-x-pkg = yt-x.packages.${linuxSystem}.yt-x;
+        };
+        modules = [ ./linux.nix ];
+      };
+
       ##########################
       # nix-darwin システム設定
       ##########################
