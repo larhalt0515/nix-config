@@ -30,6 +30,8 @@ in
   home.sessionPath = [
     "${config.home.profileDirectory}/bin"
     "${config.home.homeDirectory}/.local/bin"
+    "${config.home.homeDirectory}/.kimi-code/bin"
+    "${config.home.homeDirectory}/.grok/bin"
   ];
 
   home.sessionVariables = {
@@ -153,8 +155,28 @@ in
       ]
     ))
 
-    # --- Python (nfu-submit の pikepdf 用 / system python3 より先に PATH) ---
-    (python3.withPackages (ps: [ ps.pikepdf ]))
+    # --- Python (nfu-submit の pikepdf、syncedlyrics / trafilatura / requests / sounddevice) ---
+    (python3.withPackages (
+      ps: with ps; [
+        pikepdf
+        requests
+        syncedlyrics
+        trafilatura
+        sounddevice
+      ]
+    ))
+
+    # --- 音楽・動画・セキュリティ・ユーティリティ（Linux 引き継ぎ追加分） ---
+    tirith
+    aubio
+    rclone
+    glow
+    chafa
+    poppler-utils
+    ffmpeg
+    yt-dlp
+    sqlite
+    pi-coding-agent
 
     # --- フォント ---
     nerd-fonts.jetbrains-mono
@@ -300,6 +322,7 @@ in
     ".config/cmus/music_integrations.py".source = link "linux/.config/cmus/music_integrations.py";
     ".config/cmus/discord_rpc.js".source = link "linux/.config/cmus/discord_rpc.js";
     ".config/cmus/package.json".source = link "linux/.config/cmus/package.json";
+    ".config/cmus/integrations.json".source = link "linux/.config/cmus/integrations.json";
     ".config/cmus/themes/mocha.theme".source = link "linux/.config/cmus/themes/mocha.theme";
 
     # nk 設定（個人プロファイル入り・秘密なし）
@@ -329,6 +352,162 @@ in
     # omp Linux 固有
     ".omp/agent/AGENTS.md".source = link "linux/.omp/agent/AGENTS.md";
     ".omp/agent/mcp.json".source = link "linux/.omp/agent/mcp.json";
+
+    # 共通ルール・共有やることリスト・共有スキル
+    "AGENTS.md".source = link "linux/AGENTS.md";
+    ".agent-todo/session-brief.sh".source = link "linux/.agent-todo/session-brief.sh";
+    ".agents/skills".source = link "agents/skills";
+    ".agents/commands".source = link "agents/commands";
+    ".agents/references".source = link "agents/references";
+    ".agents/templates".source = link "agents/templates";
+
+    # Claude Code（設定・フック・エージェント・スキル）
+    ".claude/CLAUDE.md".source = link "linux/.claude/CLAUDE.md";
+    ".claude/RTK.md".source = link "linux/.claude/RTK.md";
+    ".claude/settings.json".source = link "linux/.claude/settings.json";
+    ".claude/settings.local.json".source = link "linux/.claude/settings.local.json";
+    ".claude/kaguya-persona.md".source = link "linux/.claude/kaguya-persona.md";
+    ".claude/kaguya-portable-prompt.md".source = link "linux/.claude/kaguya-portable-prompt.md";
+    ".claude/.i-have-adhd-always".source = link "linux/.claude/.i-have-adhd-always";
+    ".claude/.ponytail-active".source = link "linux/.claude/.ponytail-active";
+    ".claude/agents".source = link "linux/.claude/agents";
+    ".claude/hooks".source = link "linux/.claude/hooks";
+    ".claude/skills".source = link "linux/.claude/skills";
+    ".clauderc".source = link "linux/.clauderc";
+
+    # Codex CLI
+    ".codex/AGENTS.md".source = link "linux/.codex/AGENTS.md";
+    ".codex/config.toml".source = link "linux/.codex/config.toml";
+    ".codex/hooks.json".source = link "linux/.codex/hooks.json";
+    ".codex/RTK.md".source = link "linux/.codex/RTK.md";
+    ".codex/agents".source = link "linux/.codex/agents";
+    ".codex/herdr-agent-state.sh".source = link "linux/.codex/herdr-agent-state.sh";
+
+    # OpenCode（ディレクトリ本体は実ディレクトリのまま。secrets/ と service.json を repo 外で置けるように個別リンク）
+    ".config/opencode/opencode.jsonc".source = link "linux/.config/opencode/opencode.jsonc";
+    ".config/opencode/cli.json".source = link "linux/.config/opencode/cli.json";
+    ".config/opencode/tui.jsonc".source = link "linux/.config/opencode/tui.jsonc";
+    ".config/opencode/package.json".source = link "linux/.config/opencode/package.json";
+    ".config/opencode/package-lock.json".source = link "linux/.config/opencode/package-lock.json";
+    ".config/opencode/AGENTS.md".source = link "linux/.config/opencode/AGENTS.md";
+    ".config/opencode/agents".source = link "linux/.config/opencode/agents";
+    ".config/opencode/instructions".source = link "linux/.config/opencode/instructions";
+    ".config/opencode/skills".source = link "linux/.config/opencode/skills";
+    ".config/opencode/plugins".source = link "linux/.config/opencode/plugins";
+    ".config/opencode/herdr-opencode".source = link "linux/.config/opencode/herdr-opencode";
+    ".config/opencode/herdr-tui-session.js".source = link "linux/.config/opencode/herdr-tui-session.js";
+
+    # Pi
+    ".pi/agent/settings.json".source = link "linux/.pi/agent/settings.json";
+    ".pi/agent/models.json".source = link "linux/.pi/agent/models.json";
+    ".pi/agent/extensions".source = link "linux/.pi/agent/extensions";
+    ".pi/agent/npm/package.json".source = link "linux/.pi/agent/npm/package.json";
+    ".pi/agent/npm/package-lock.json".source = link "linux/.pi/agent/npm/package-lock.json";
+
+    # Antigravity CLI (agy)（config 本体は実ディレクトリのまま。設定ファイルを個別リンク）
+    ".gemini/config/config.json".source = link "linux/.gemini/config/config.json";
+    ".gemini/config/mcp_config.json".source = link "linux/.gemini/config/mcp_config.json";
+    ".gemini/config/projects".source = link "linux/.gemini/config/projects";
+    ".gemini/config/plugins".source = link "linux/.gemini/config/plugins";
+    ".gemini/config/hooks.json".source = link "linux/.gemini/config/hooks.json";
+    ".gemini/config/hooks".source = link "linux/.gemini/config/hooks";
+    ".gemini/antigravity-cli/settings.json".source = link "linux/.gemini/antigravity-cli/settings.json";
+    ".gemini/skills".source = link "linux/.gemini/skills";
+
+    # Hermes
+    ".hermes/config.yaml".source = link "linux/.hermes/config.yaml";
+    ".hermes/plugins/herdr-agent-state/__init__.py".source = link "linux/.hermes/plugins/herdr-agent-state/__init__.py";
+    ".hermes/plugins/herdr-agent-state/plugin.yaml".source = link "linux/.hermes/plugins/herdr-agent-state/plugin.yaml";
+    ".hermes/plugins/rtk-rewrite/__init__.py".source = link "linux/.hermes/plugins/rtk-rewrite/__init__.py";
+    ".hermes/plugins/rtk-rewrite/plugin.yaml".source = link "linux/.hermes/plugins/rtk-rewrite/plugin.yaml";
+    ".hermes/plugins/jp-thinking-probe/__init__.py".source = link "linux/.hermes/plugins/jp-thinking-probe/__init__.py";
+    ".hermes/plugins/jp-thinking-probe/plugin.yaml".source = link "linux/.hermes/plugins/jp-thinking-probe/plugin.yaml";
+    ".hermes/skills/codex-imports".source = link "linux/.hermes/skills/codex-imports";
+    ".hermes/skills/commands".source = link "linux/.hermes/skills/commands";
+    ".hermes/skills/community".source = link "linux/.hermes/skills/community";
+    ".hermes/skills/hermes-cron".source = link "linux/.hermes/skills/hermes-cron";
+    ".hermes/skills/lookupmark-tailscale-manager".source = link "linux/.hermes/skills/lookupmark-tailscale-manager";
+    ".hermes/skills/nix-workflow".source = link "linux/.hermes/skills/nix-workflow";
+    ".hermes/skills/references".source = link "linux/.hermes/skills/references";
+    ".hermes/skills/templates".source = link "linux/.hermes/skills/templates";
+
+    # Grok CLI
+    ".grok/config.toml".source = link "linux/.grok/config.toml";
+    ".grok/pager.toml".source = link "linux/.grok/pager.toml";
+    ".grok/skills".source = link "linux/.grok/skills";
+    ".grok/hooks".source = link "linux/.grok/hooks";
+
+    # Command Code
+    ".commandcode/skills".source = link "linux/.commandcode/skills";
+
+    # Devin
+    ".config/devin/config.json".source = link "linux/.config/devin/config.json";
+    ".config/devin/skills".source = link "linux/.config/devin/skills";
+
+    # その他設定
+    ".config/htop/htoprc".source = link "linux/.config/htop/htoprc";
+    ".config/ponytail/config.json".source = link "linux/.config/ponytail/config.json";
+    ".config/gemini-api/config.yaml".source = link "linux/.config/gemini-api/config.yaml";
+    ".config/muse/settings.json".source = link "linux/.config/muse/settings.json";
+    ".config/muse/trust.json".source = link "linux/.config/muse/trust.json";
+    ".config/gpu-pc-wol/config.toml".source = link "linux/.config/gpu-pc-wol/config.toml";
+
+    # ローカル CLI 追加分（~/bin・~/.local/bin 由来）
+    ".local/bin/codex-quota".source = link "linux/bin/codex-quota";
+    ".local/bin/omp-restart-all".source = link "linux/bin/omp-restart-all";
+    ".local/bin/skill-rollout".source = link "linux/bin/skill-rollout";
+    ".local/bin/nk-night".source = link "linux/bin/nk-night";
+    ".local/bin/deli".source = link "linux/bin/deli";
+    ".local/bin/kadai".source = link "linux/bin/kadai";
+    ".local/bin/neta".source = link "linux/bin/neta";
+    ".local/bin/pizza".source = link "linux/bin/pizza";
+    ".local/bin/omp-remote".source = link "linux/bin/omp-remote";
+    ".local/bin/notion-mcp".source = link "linux/bin/notion-mcp";
+    ".local/bin/omp-notion-mcp".source = link "linux/bin/omp-notion-mcp";
+    ".local/bin/menu".source = link "linux/bin/menu";
+    ".local/bin/todo".source = link "linux/bin/todo";
+    ".local/bin/texview".source = link "linux/bin/texview";
+    ".local/bin/music".source = link "linux/bin/music";
+    ".local/bin/music2".source = link "linux/bin/music2";
+    ".local/bin/music-classify".source = link "linux/bin/music-classify";
+    ".local/bin/music-clean".source = link "linux/bin/music-clean";
+    ".local/bin/music-clean-titles".source = link "linux/bin/music-clean-titles";
+    ".local/bin/music-doctor".source = link "linux/bin/music-doctor";
+    ".local/bin/music-dupe".source = link "linux/bin/music-dupe";
+    ".local/bin/music-embed-covers".source = link "linux/bin/music-embed-covers";
+    ".local/bin/music-favorite".source = link "linux/bin/music-favorite";
+    ".local/bin/music-fix-lyrics".source = link "linux/bin/music-fix-lyrics";
+    ".local/bin/music-grep".source = link "linux/bin/music-grep";
+    ".local/bin/music-help".source = link "linux/bin/music-help";
+    ".local/bin/music-integrations-setup".source = link "linux/bin/music-integrations-setup";
+    ".local/bin/music-karaoke".source = link "linux/bin/music-karaoke";
+    ".local/bin/music-karaoke-score".source = link "linux/bin/music-karaoke-score";
+    ".local/bin/music-missing-lyrics".source = link "linux/bin/music-missing-lyrics";
+    ".local/bin/music-offsets".source = link "linux/bin/music-offsets";
+    ".local/bin/music-playlist-gen".source = link "linux/bin/music-playlist-gen";
+    ".local/bin/music-preview".source = link "linux/bin/music-preview";
+    ".local/bin/music-queue".source = link "linux/bin/music-queue";
+    ".local/bin/music-random".source = link "linux/bin/music-random";
+    ".local/bin/music-search".source = link "linux/bin/music-search";
+    ".local/bin/music-set-artist".source = link "linux/bin/music-set-artist";
+    ".local/bin/music-sleep".source = link "linux/bin/music-sleep";
+    ".local/bin/music-stats".source = link "linux/bin/music-stats";
+    ".local/bin/music-tag".source = link "linux/bin/music-tag";
+    ".local/bin/music-tag-disc".source = link "linux/bin/music-tag-disc";
+    ".local/bin/music-tag-disc-yt".source = link "linux/bin/music-tag-disc-yt";
+    ".local/bin/music-translate-lrc".source = link "linux/bin/music-translate-lrc";
+    ".local/bin/fzf-cmus".source = link "linux/bin/fzf-cmus";
+    ".local/bin/lyrics-offset".source = link "linux/bin/lyrics-offset";
+    ".local/bin/disc-sync".source = link "linux/bin/disc-sync";
+    ".local/bin/snowsky-cover-deploy".source = link "linux/bin/snowsky-cover-deploy";
+    ".local/bin/snowsky-cover-prepare".source = link "linux/bin/snowsky-cover-prepare";
+    ".local/bin/whisper2lrc".source = link "linux/bin/whisper2lrc";
+    ".local/bin/yt-sub2lrc".source = link "linux/bin/yt-sub2lrc";
+    ".local/bin/ytdl".source = link "linux/bin/ytdl";
+    ".local/bin/ytdl-v".source = link "linux/bin/ytdl-v";
+    ".local/bin/chatgpt-archive-import-export".source = link "linux/bin/chatgpt-archive-import-export";
+    ".local/bin/chatgpt-archive-ingest".source = link "linux/bin/chatgpt-archive-ingest";
+    ".local/share/menu-app".source = link "linux/.local/share/menu-app";
   };
 
   programs.home-manager.enable = true;
